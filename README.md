@@ -175,8 +175,6 @@
 
 ## ⚗️ 这位炼金术士，你蒸出什么了？
 
-<img align="right" width="88" src="assets/logo.png" alt="Carbon Distillation">
-
 **不会写代码也能贡献，蒸糊了也算。** 点下面任意一项，填几句话就行。
 
 - [**蒸馏经验 ↗**](https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new?title=%5B%E8%92%B8%E9%A6%8F%E7%BB%8F%E9%AA%8C%5D+&body=%2A%2A%E6%88%91%E7%BB%83%E7%9A%84%E6%98%AF%2A%2A%0A%0A%0A%2A%2A%E6%9C%80%E7%AE%A1%E7%94%A8%E7%9A%84%E4%B8%80%E6%8B%9B%2A%2A%0A%0A%0A%2A%2A%E5%90%8E%E6%9D%A5%E6%88%91%E8%83%BD%E7%8B%AC%E7%AB%8B%E5%81%9A%E5%88%B0%2A%2A%0A%0A)　哪种练法让你第一次关掉 AI 也能自己搞定？
@@ -197,3 +195,11 @@
 目前做过模拟对话和安装包检查。不同 AI 执行同一份指令时可能有差异，长期学习效果仍待验证。存档校验能查出字段写错，查不出你有没有偷偷瞄答案。
 
 </details>
+
+---
+
+<p align="center">
+  <img src="assets/logo.png" width="144" alt="炼金术士正在蒸馏一枚 AI 芯片">
+</p>
+
+<p align="center"><em>祝大家都能顺利收敛，早日实现脱机推理。</em></p>

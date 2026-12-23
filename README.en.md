@@ -157,8 +157,6 @@ Restoring a regular checkpoint continues the run. Restoring a frozen one starts 
 
 ## ⚗️ What did you distill?
 
-<img align="right" width="88" src="assets/logo.png" alt="Carbon Distillation">
-
 **No code required. Failed experiments welcome.** Pick a link to open a draft.
 
 - [**Field notes ↗**](https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new?title=%5BField+notes%5D+&body=%2A%2AWhat+I+practiced%2A%2A%0A%0A%0A%2A%2AWhat+helped%2A%2A%0A%0A%0A%2A%2AWhat+I+did+independently%2A%2A%0A%0A)　What finally clicked once you closed the chat?
@@ -175,3 +173,11 @@ See the [contribution guide](CONTRIBUTING.md), [community resources](community/R
 This public beta has been tested with simulated conversations and installation checks. Behavior varies by model. Long-term outcomes remain unverified. See the [protocol](SKILL.md), [checkpoint schema](references/checkpoint.schema.json), [test scenarios](tests/scenarios.md) and [release notes](CHANGELOG.md).
 
 </details>
+
+---
+
+<p align="center">
+  <img src="assets/logo.png" width="144" alt="An alchemist distilling an AI chip">
+</p>
+
+<p align="center"><em>May your training converge and your inference run offline.</em></p>
