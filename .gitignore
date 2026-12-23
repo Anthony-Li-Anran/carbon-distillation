@@ -1,0 +1,17 @@
+checkpoints/
+*.json
+!references/checkpoint.schema.json
+!references/checkpoint.example.json
+dist/
+*.zip
+.env*
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Keep local artwork explorations private
+assets/*.png
+!assets/logo.png
+!assets/creation-parchment.png
+!assets/overview-framework.png

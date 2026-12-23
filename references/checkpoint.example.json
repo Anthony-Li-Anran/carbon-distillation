@@ -1,0 +1,54 @@
+{
+  "format": "carbon-distillation",
+  "version": 3,
+  "id": "R1-s2-c1",
+  "kind": "frozen",
+  "label": "基础复查前",
+  "parent": null,
+  "run": "R1",
+  "status": "active",
+  "phase": "P2",
+  "step": 2,
+  "config": {
+    "goal": "独立比较不同方案的单位成本",
+    "criteria": "新情境中统一单位并给出正确选择",
+    "tools": "纸笔",
+    "budget": "20分钟，耗时未知",
+    "changes": []
+  },
+  "cursor": {
+    "main": "比较两个采购方案",
+    "stack": [
+      "P3 | T1 甲3千克24元，乙500克5元，选单位成本较低者。已提示统一单位。"
+    ],
+    "pending": "V1 2升12元，750毫升6元，哪种单位成本更低？说明依据。",
+    "help": "无",
+    "needs": []
+  },
+  "data": {
+    "plan": "先补单位换算，再做独立验证",
+    "actual": "T 2，V 1 已发未答",
+    "reserve": "保留不同情境族，未启用",
+    "samples": [
+      "T1 用户提供 采购 已见",
+      "T2 自拟 换算 已见",
+      "V1 自拟 容量 已发未答"
+    ]
+  },
+  "evidence": {
+    "baseline": "只看总价",
+    "log": [
+      "1 T1 独立 直接选总价较低者",
+      "2 T2 提示后 能将千克换算为克"
+    ],
+    "unknown": [
+      "跨单位独立比较"
+    ]
+  },
+  "strategy": {
+    "method": "单位换算练习",
+    "reason": "Step 1 忽略数量差异",
+    "expect": "撤掉提示后能统一单位",
+    "next": "等 V1 提交，通过后回 T1，原题保持辅助标记"
+  }
+}
