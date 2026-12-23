@@ -6,22 +6,30 @@
 
 **This time, we’re the student model. Let’s distill AI!**
 
-AI is the teacher model. You’re the carbon-based student. Practice the methods behind an AI’s answers, pause to fill gaps, and pick up where you left off. The real test comes when you close the chat and tackle a new problem on your own.
+Everything makes sense while the AI is explaining it. Then you close the chat. *Wait, how do I start?*
 
-## Quick start
+Carbon Distillation turns the conversation into practice. The AI offers hints when you get stuck, lets you pause to learn a missing concept, and steps back so you can try a new situation on your own.
 
-- **In a chat**, paste the [standalone instructions](Carbon-Distillation.txt) followed by your goal. The instructions are in Chinese and ask the tutor to respond in your language. No installation required.
-- **In a client that supports skills**, unzip the [release package](https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip) and place the `carbon-distillation` folder in the client's skills directory. Start a fresh chat. In Codex, invoke `$carbon-distillation`.
+## Try it in your usual chat
 
-Try a goal like this one.
+Paste the [training instructions](Carbon-Distillation.txt) into the chat box. Before you hit send, add something you want to practice. The instructions are in Chinese and ask the tutor to reply in your language.
 
-> I can read a paper’s results table, but I struggle to tell whether the evidence supports the authors’ claim. I have 20 minutes. Let me review a short passage first, then focus on what I miss.
+```text
+I want to explain an idea in 30 seconds. Be my audience. Tell me what you remember after my first attempt, then let me try again before you suggest a rewrite.
+```
 
-For open-ended work, ask to explore without scoring. Ask for quiet mode to hide routine logs.
+You can say “give me a hint,” “take me back to what we were doing,” or “try a different scenario without hints.” For creative work, ask to explore without scores.
+
+**Done for today?** Ask for a checkpoint and save the whole reply in your notes. In a fresh chat, paste the instructions and your checkpoint, then say “pick up where we left off.” Keep your notes private. Attachments may need to be uploaded again.
 
 ## Training overview
 
 ![Observed performance and assistance guide the next activity. Checkpoints preserve learner state.](assets/overview-framework.png)
+
+<details>
+<summary>How training works, Skill installation and commands</summary>
+
+**In a client that supports skills**, unzip the [release package](https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip) and place the `carbon-distillation` folder in the client's skills directory. Start a fresh chat. In Codex, invoke `$carbon-distillation`.
 
 A **run** tracks one goal. Each substantive attempt counts as a **step**. Questions, demonstrations and status checks don’t advance the counter.
 
@@ -48,8 +56,10 @@ Type `/pause` and keep the JSON. Load the instructions in a new chat, type `/res
 
 Use `/checkpoint` to save without stopping. Restore a `/freeze` snapshot to start a separate branch with the same history of materials and hints. Keep personal checkpoints private. Files remain editable and do not sync automatically.
 
+</details>
+
 ## Contribute
 
-Share an original exercise, training recipe or failure case using fictional details. See the [contribution guide](CONTRIBUTING.md), [community resources](community/README.md) and [method template](methods/README.md).
+[Open an issue](https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new) to share an original exercise, training recipe or failure case using fictional details. See the [contribution guide](CONTRIBUTING.md), [community resources](community/README.md) and [method template](methods/README.md).
 
 This public beta has been tested with simulated conversations and installation checks. Behavior varies by model. Long-term outcomes remain unverified. See the [protocol](SKILL.md), [checkpoint schema](references/checkpoint.schema.json), [test scenarios](tests/scenarios.md) and [release notes](CHANGELOG.md).

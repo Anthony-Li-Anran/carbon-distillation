@@ -2,44 +2,69 @@
 
 # <img src="assets/logo.png" width="42" height="42" align="absmiddle" alt=""> Carbon Distillation · 碳基蒸馏
 
-[English](README.en.md) · [下载 Skill](https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip) · [普通聊天版](Carbon-Distillation.txt) · [参与贡献](CONTRIBUTING.md) · [MIT](LICENSE)
+[English](README.en.md) · [复制普通聊天版](Carbon-Distillation.txt) · [下载 Skill](https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip) · [MIT](LICENSE)
 
 **这次，轮到我们来让自己蒸馏 AI！**
 
-AI 是教师模型，你是碳基学生模型。碳基蒸馏把 AI 的解题方法变成你能独立运用的本事。训练时可以随时追问、补基础、存档续练。验收时，关掉 AI，换个没见过的问题，看你能不能自己解决。
+> AI 讲的时候：懂了。<br>
+> 关掉对话框：第一步是啥来着？
 
-## 快速开始
+以前看别人蒸馏大模型，这回你就是那个**碳基小模型**。你带着想学的东西来，AI 陪你练，卡住时给一点提示，练会了就撤。最后换个没见过的场景，看看你能不能自己搞定。
 
-| 使用方式 | 如何开始 |
-|---|---|
-| 普通 AI 聊天 | 复制[单文件指令](Carbon-Distillation.txt)全文，末尾加上学习目标，发到同一个对话里。无需安装。 |
-| 支持 Skill 的客户端 | 解压 [Skill 安装包](https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip)，将 `carbon-distillation` 文件夹放入客户端的技能目录。新开会话，在 Codex 中用 `$carbon-distillation` 调用。 |
+## 打开你平时用的 AI，就能开练
 
-试着从一个具体的困难开始。
+1. 打开 [这份训练指令](Carbon-Distillation.txt)，点右上角的复制按钮，把全文粘进聊天框，先别发送。
+2. 在末尾加一句你想学什么，一起发出去。下面挑一句改改就能用。
 
-> 我读论文时能看懂实验结果，但常常判断不出它能不能支持作者的结论。今天有 20 分钟。先让我自己评一段，再根据我漏掉的地方带我练。
+**📚 期末还有三天，课件倒是一次没落，全下载了。**
 
-只想探索也可以。比如“我想试试同一段故事的不同写法，先别打分”。说“安静模式”可以收起常规训练日志。
+```text
+这是我的复习资料。先挑一个重点让我试试，会的就跳过，卡住了再补基础。一次只练一个点。
+```
+
+记得把手头的资料一起发过去。没有资料也行，告诉 AI 科目和考试范围。
+
+**🎤 脑子里有一整套方案，开口只剩“然后……然后……”。**
+
+```text
+我想练习把一件事讲清楚。你当一个只有 30 秒的听众，听我讲完，告诉我你记住了什么。先别替我改稿，让我自己再讲一遍。
+```
+
+**✍️ 想写点东西，今天不想考试。**
+
+```text
+陪我试试怎么把同一个场景写得更有悬念。我先写两句，你告诉我从哪里开始好奇。别打分，也别提前揭晓你的写法。
+```
+
+## 聊着聊着跑题了，怎么办？
+
+假设你正在练英语点单，突然纠结起了语法。
+
+> **你**　等一下，为什么这里用 “I’d like”？<br>
+> **AI**　这里的 “I’d like” 是 “I would like” 的缩写，点单时听起来更客气。回到刚才那家咖啡店，你还没告诉店员要不要加冰。<br>
+> **你**　刚才那句是你教的。换个地方，这次别提示。<br>
+> **AI**　好，刚才那次记作有提示的练习。现在你进了一家面包店，想买两个牛角包，其中一个单独装袋。你会怎么说？
+
+**“回主线”“先给点提示”“我到底哪儿还不会”** 都可以直接说。嫌训练日志太多，就说“开安静模式”。
+
+## 今天先练到这，明天怎么接上？
+
+说 **“暂停，给我一份存档”**，把 AI 返回的那整段文字复制到自己的笔记里。里面有你的进度、拿过的提示，还有没做完的事。
+
+换对话或换 AI 时，先贴回[训练指令](Carbon-Distillation.txt)，再贴上存档，说 **“从上次停下的地方继续”**。存档不会自动同步，原来的附件可能也要重新上传。存档里可能有你的作品和个人信息，请自己保管。
 
 ## 训练总览
 
 ![训练控制器根据学习者的实际表现、所获帮助与能力缺口调整下一轮任务。学习状态可保存和恢复。](assets/overview-framework.png)
 
-一次学习项目称为 **Run**。每次实际尝试记为一个 **Step**。追问、看示范和查进度都不增加步数。
+图里的三类材料各有用途。**训练（T）** 可以边看示范边修改，**验证（V）** 用来决定接下来练什么，**独立评测（B）** 留到最后检验能不能自己完成。评测中拿了关键提示，这一项就转为练习，另换新任务验收。
 
-假设你看到新模型准确率更高，就判断新方法更好。AI 提醒你检查两个模型的训练时长，你才发现它们用了不同的训练预算。接下来，这条记录会影响材料的选择。
+<details>
+<summary>已经在用 Skill？展开看安装方法、命令和存档选项</summary>
 
-| 样本用途 | AI 如何使用它 |
-|---|---|
-| **T · 训练** | 保留刚才的提示记录，让你修改原来的判断。 |
-| **V · 验证** | 换一组实验，观察你会不会主动检查比较条件，再决定是否需要补练。 |
-| **B · 独立评测** | 按约定的标准，用未参与练习或策略调整的材料验收。若中途获得相关提示，该样本转为练习。 |
+解压 [Skill 安装包](https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip)，将 `carbon-distillation` 文件夹放入客户端的技能目录。在 Codex 新会话中输入 `$carbon-distillation`，后面接学习目标。
 
-你可以从任意阶段进入。已经会的内容可以跳过，达到约定目标就停。
-
-## 常用操作
-
-直接说你想做什么，或用下面的命令。若客户端占用了斜杠命令，可以输入“训练命令 /status”。
+一个学习项目称为 **Run**。每次实际尝试记为一个 **Step**，追问、看示范和查进度不计步。客户端占用斜杠命令时，可以说“训练命令 /status”。
 
 | 你想做什么 | 命令 |
 |---|---|
@@ -49,18 +74,17 @@ AI 是教师模型，你是碳基学生模型。碳基蒸馏把 AI 的解题方�
 | 验证进展、独立验收 | `/eval` · `/benchmark` |
 | 用到实际任务中、回练薄弱项 | `/deploy` · `/replay` |
 | 查看命令说明 | `/help` |
+| 导出、暂停、冻结、恢复 | `/checkpoint` · `/pause` · `/freeze` · `/resume` |
 
-## 保存与续训
+`/checkpoint` 导出 JSON 后继续训练，`/pause` 导出后暂停。用 `/resume` 加载普通存档会接着原项目训练，加载 `/freeze` 生成的快照会新建分支，保留此前的接触和提示记录。可用[示例存档](references/checkpoint.example.json)试跑。
 
-输入 `/pause`，保存返回的 JSON。在新对话里加载同一套指令，输入 `/resume` 并附上存档，就能接着上次未完成的任务继续。
+</details>
 
-想边练边存，用 `/checkpoint`。想从同一个起点尝试另一套策略，用 `/freeze`。恢复冻结快照会创建新分支，保留此前看过的材料和得到的提示。可以用[示例存档](references/checkpoint.example.json)试跑。
+## 你也可以贡献一招
 
-**存档由你保管。** 它可能包含作品片段和学习记录，请勿公开提交。不同平台不会自动同步。冻结只保留当时的记录，文件仍可编辑。
+练出了一套好用的方法？或者 AI 明明把答案都说了，还夸你独立完成？欢迎[来分享](https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new)。说清你想练什么、当时怎么说的、AI 怎么回应就够了。请用虚构例子代替私人记录。
 
-## 参与贡献
-
-一道原创练习、一份训练配方，或一次训练失效的具体例子，都可以帮助改进这个项目。欢迎用虚构材料复现问题，参考[贡献指南](CONTRIBUTING.md)、[社区资源](community/README.md)和[方法卡模板](methods/README.md)。
+[贡献指南](CONTRIBUTING.md) · [社区资源](community/README.md) · [方法卡模板](methods/README.md)
 
 <details>
 <summary>协议、验证与版本说明</summary>
