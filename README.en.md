@@ -11,57 +11,97 @@
 
 <p align="center"><strong><a href="README.md">中文</a>　·　<a href="Carbon-Distillation.txt">Copy the prompt</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip">Download Skill</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new">Share a recipe</a></strong></p>
 
-Everything makes sense while the AI is explaining it. Then you close the chat. *Wait, how do I start?*
+<p align="center"><em>It all made sense five minutes ago. Then I closed the chat.</em></p>
 
-**Carbon Distillation** turns the conversation into practice. The AI offers hints when you get stuck, lets you pause to learn a missing concept, and steps back so you can try a new situation on your own.
+**Carbon Distillation** gives your AI a job as a practice partner. You’re the small carbon-based model, powered by snacks, sleep, and the occasional breakthrough.
 
-## Try it in your usual chat
+You try first. The AI offers a hint when you get stuck. Once you think you’ve got it, the hints disappear and the situation changes.
 
-Paste the [training instructions](Carbon-Distillation.txt) into the chat box. Before you hit send, add something you want to practice. The instructions are in Chinese and ask the tutor to reply in your language.
+## 🍵 Pick something to brew
+
+Paste the [training instructions](Carbon-Distillation.txt) into your usual AI chat. **Don’t hit send yet.** Add your goal at the end, or borrow one below. The instructions are in Chinese and ask the tutor to respond in your language.
+
+**📚 Finals in three days. All the knowledge is safely stored in my Downloads folder.**
 
 ```text
-I want to explain an idea in 30 seconds. Be my audience.
-Tell me what you remember after my first attempt, then let me try again before you suggest a rewrite.
+My exam is in three days. Pick one important idea from my notes and let me try it.
+Skip what I know. If I’ve memorized the question, change it up and catch me out.
 ```
 
-You can say “give me a hint,” “take me back to what we were doing,” or “try a different scenario without hints.” For creative work, ask to explore without scores.
-
-> [!TIP]
-> **Done for today?** Ask for a checkpoint and save the whole reply in your notes. In a fresh chat, paste the instructions and your checkpoint, then say “pick up where we left off.” Keep your notes private. Attachments may need to be uploaded again.
-
-## Training overview
-
-![Observed performance and assistance guide the next activity. Checkpoints preserve learner state.](assets/overview-framework.png)
+Attach your notes or tell the AI what the exam covers.
 
 <details>
-<summary>How training works, Skill installation and commands</summary>
+<summary>🎤 In my head it’s a TED Talk. Out loud it’s “so, basically…”</summary>
 
-**In a client that supports skills**, unzip the [release package](https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip) and place the `carbon-distillation` folder in the client's skills directory. Start a fresh chat. In Codex, invoke `$carbon-distillation`.
+```text
+Give me 30 seconds to explain an idea. Tell me what you think my point was.
+If that’s news to both of us, let me try again before you rewrite anything.
+```
 
-A **run** tracks one goal. Each substantive attempt counts as a **step**. Questions, demonstrations and status checks don’t advance the counter.
+</details>
 
-Suppose you credit a higher accuracy score to a new method. Only after a hint do you notice that the models trained for different lengths of time. That detail changes what comes next.
+<details>
+<summary>✍️ I’m writing a mystery. Will I finish it? Nobody knows.</summary>
 
-| Sample | How the tutor uses it |
+```text
+Read my opening. Where did you want to turn the page?
+Where did you want to check your phone? Leave the writing to me. No scores today.
+```
+
+</details>
+
+## ☕ I went down a grammar rabbit hole. Where’s my coffee?
+
+> **You**　I’m practicing ordering in English. I want an iced Americano with light ice.<br>
+> **AI**　Try starting with “I’d like…”<br>
+> **You**　Wait, why “would”? Is that a conditional?<br>
+> **AI**　“I’d like” is short for “I would like.” Here it’s a polite way to ask for something.<br>
+> **You**　Right. Where were we?<br>
+> **AI**　At the counter. **You still haven’t asked for light ice.**
+
+That’s a sample detour. The tutor keeps your place and remembers which hints you needed.
+
+## 🧪 The barista is fluent. How about you?
+
+![Training data, adaptive control, learner evidence and checkpoints](assets/overview-framework.png)
+
+You’ve nailed “I’d like…” ten times. Then the barista asks “For here or to go?” and suddenly you miss subtitles.
+
+| Stage | What actually happens |
 |---|---|
-| **T · Training** | Record the hint and let you revise your assessment. |
-| **V · Validation** | Check whether you notice unequal conditions in another experiment. Use the result to adjust practice. |
-| **B · Benchmark** | Assess independent performance on material held out of practice and tuning. A relevant hint turns that item into practice. |
+| **Training · T** | Peek at an example, then order the coffee yourself. |
+| **Validation · V** | Try another drink. The order goes well, but the follow-up throws you. Practice that next. |
+| **Benchmark · B** | Walk into an unfamiliar bakery. Order two croissants and get one wrapped separately, without hints. |
 
-## Control a run
+Ask for help anytime. If you get a hint during the benchmark, that item becomes practice. You get a fresh scenario for the next independent attempt.
 
-Use everyday language or type `/help`. You can start at any stage and skip skills you’ve already demonstrated.
+## 💤 Carbon-based models need sleep
 
-- Set a goal with `/init`, organize materials with `/data`, and adjust the budget with `/config`.
-- Fill a gap with `/pretrain`, return with `/back`, and continue with `/train`.
-- Inspect `/status` or `/log`. Use `/eval` to guide practice and `/benchmark` for an independent assessment.
-- Apply the skill with `/deploy` or revisit a weak spot with `/replay`.
+Say **“Pause and give me a checkpoint.”** Save the whole reply in your notes. The curly braces are for the next AI.
 
-## Save and resume
+In a fresh chat, paste the [instructions](Carbon-Distillation.txt) and your checkpoint, then say **“Pick up where we left off.”** You may need to reattach files. Keep personal checkpoints private.
 
-Type `/pause` and keep the JSON. Load the instructions in a new chat, type `/resume`, and attach your checkpoint. Try the [sample](references/checkpoint.example.json).
+<details>
+<summary>🎛️ Prefer knobs and dials? Install the Skill and try the commands</summary>
 
-Use `/checkpoint` to save without stopping. Restore a `/freeze` snapshot to start a separate branch with the same history of materials and hints. Keep personal checkpoints private. Files remain editable and do not sync automatically.
+Unzip the [Skill package](https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip) into your client’s skills directory. In a new Codex chat, type `$carbon-distillation` followed by your goal.
+
+A **run** tracks one goal. A **step** counts an actual attempt. Checking the log five times earns you exactly zero steps.
+
+| In plain English | Commands |
+|---|---|
+| Start a project and bring my notes | `/init` · `/data` |
+| Turns out I only have 20 minutes | `/config` |
+| Back up. I missed a prerequisite. | `/pretrain` |
+| Got it. Back to practice. | `/back` · `/train` |
+| What can I do on my own? Show me the receipts. | `/status` · `/log` |
+| Check my progress, then test me without hints | `/eval` · `/benchmark` |
+| Head to a real café, then revisit the tricky parts | `/deploy` · `/replay` |
+| Save, pause, or resume | `/checkpoint` · `/pause` · `/resume` |
+| Try another approach from here | `/freeze` |
+| I forgot every command on this list | `/help` |
+
+Restoring a regular checkpoint continues the run. Restoring a frozen one starts a branch with the same history of materials and hints. You can branch a run, but you can’t unsee an answer. Try the [sample checkpoint](references/checkpoint.example.json).
 
 </details>
 
@@ -79,4 +119,9 @@ Issues are public. Use fictional examples and share only materials you can distr
 
 See the [contribution guide](CONTRIBUTING.md), [community resources](community/README.md) and [method template](methods/README.md).
 
+<details>
+<summary>📜 A peek inside the still</summary>
+
 This public beta has been tested with simulated conversations and installation checks. Behavior varies by model. Long-term outcomes remain unverified. See the [protocol](SKILL.md), [checkpoint schema](references/checkpoint.schema.json), [test scenarios](tests/scenarios.md) and [release notes](CHANGELOG.md).
+
+</details>
