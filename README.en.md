@@ -58,8 +58,16 @@ Use `/checkpoint` to save without stopping. Restore a `/freeze` snapshot to star
 
 </details>
 
-## Contribute
+## ⚗️ What did you distill?
 
-[Open an issue](https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new) to share an original exercise, training recipe or failure case using fictional details. See the [contribution guide](CONTRIBUTING.md), [community resources](community/README.md) and [method template](methods/README.md).
+No coding required. A recipe that blew up is welcome too.
+
+- **Field notes** — What finally clicked when you closed the chat? Share the prompt or routine that helped.
+- **Datasets** — Bring original exercises, tricky examples or variations that expose a memorized answer. Tell us who they’re for and how others may reuse them.
+- **Lab mishaps** — Three days of practice and only the AI got better? Tell us where it went sideways.
+
+[Share a recipe or dataset](https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new) in your own words. Leave out personal details and share only materials you have permission to publish.
+
+See the [contribution guide](CONTRIBUTING.md), [community resources](community/README.md) and [method template](methods/README.md).
 
 This public beta has been tested with simulated conversations and installation checks. Behavior varies by model. Long-term outcomes remain unverified. See the [protocol](SKILL.md), [checkpoint schema](references/checkpoint.schema.json), [test scenarios](tests/scenarios.md) and [release notes](CHANGELOG.md).
