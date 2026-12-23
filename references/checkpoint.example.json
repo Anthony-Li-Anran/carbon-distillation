@@ -1,13 +1,13 @@
 {
   "format": "carbon-distillation",
-  "version": 3,
+  "version": 4,
   "id": "R1-s2-c1",
   "kind": "frozen",
   "label": "基础复查前",
   "parent": null,
   "run": "R1",
   "status": "active",
-  "phase": "P2",
+  "phase": "P1",
   "step": 2,
   "config": {
     "goal": "独立比较不同方案的单位成本",
@@ -19,7 +19,7 @@
   "cursor": {
     "main": "比较两个采购方案",
     "stack": [
-      "P3 | T1 甲3千克24元，乙500克5元，选单位成本较低者。已提示统一单位。"
+      "P2 | T1 甲3千克24元，乙500克5元，选单位成本较低者。已提示统一单位。"
     ],
     "pending": "V1 2升12元，750毫升6元，哪种单位成本更低？说明依据。",
     "help": "无",

@@ -23,7 +23,7 @@
       "const": "carbon-distillation"
     },
     "version": {
-      "const": 3
+      "const": 4
     },
     "id": {
       "type": "string",
@@ -63,7 +63,7 @@
     },
     "phase": {
       "type": "string",
-      "pattern": "^P[0-7](?![\\s\\S])"
+      "pattern": "^P[1-6](?![\\s\\S])"
     },
     "step": {
       "type": "integer",

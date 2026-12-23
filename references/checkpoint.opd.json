@@ -1,13 +1,13 @@
 {
   "format": "carbon-distillation",
-  "version": 3,
+  "version": 4,
   "id": "R1-s1-c1",
   "kind": "frozen",
   "label": "等第二稿",
   "parent": null,
   "run": "R1",
   "status": "active",
-  "phase": "P4",
+  "phase": "P3",
   "step": 1,
   "config": {
     "goal": "压缩通知",
