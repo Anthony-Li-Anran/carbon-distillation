@@ -4,9 +4,9 @@
 
 [English](README.en.md) · [下载 Skill](https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip) · [普通聊天版](Carbon-Distillation.txt) · [参与贡献](CONTRIBUTING.md) · [MIT](LICENSE)
 
-**像训练模型一样，训练自己。**
+**这次，轮到我们来让自己蒸馏 AI！**
 
-跟着 AI 看懂了，换个问题还能自己做出来吗？碳基蒸馏把机器学习里的训练、验证和存档机制带进日常学习。你可以随时追问、补基础，再回到原来的任务。AI 会记录哪些地方给过提示，并用新情境检验你能否独立完成。
+AI 是教师模型，你是碳基学生模型。碳基蒸馏把 AI 的解题方法变成你能独立运用的本事。训练时可以随时追问、补基础、存档续练。验收时，关掉 AI，换个没见过的问题，看你能不能自己解决。
 
 ## 快速开始
 

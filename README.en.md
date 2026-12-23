@@ -4,9 +4,9 @@
 
 [中文](README.md) · [Download the Skill](https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip) · [Chat instructions](Carbon-Distillation.txt) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
-**Train yourself the way you train a model.**
+**This time, we’re the student model. Let’s distill AI!**
 
-Can you solve a new problem once the hints are gone? Carbon Distillation brings practice, validation and checkpoints into an AI conversation. It remembers where you needed help, lets you step away to learn a prerequisite, and brings you back to the original task.
+AI is the teacher model. You’re the carbon-based student. Practice the methods behind an AI’s answers, pause to fill gaps, and pick up where you left off. The real test comes when you close the chat and tackle a new problem on your own.
 
 ## Quick start
 
