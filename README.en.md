@@ -17,19 +17,6 @@
 
 Start with a worked example (SFT). Get feedback at the point where your own attempt went off course (on-policy distillation). Then try a fresh task with hints off. **Your turn to generate.**
 
-## Six stages, one carbon-based model
-
-| Stage | Try it on a project update |
-|---|---|
-| 1 · Pre-training | Separate facts from guesses. |
-| 2 · Mid-training | Reconcile a timeline with meeting notes. |
-| 3 · SFT | Follow a worked example to report progress, risks and a request. |
-| 4 · Alignment / Post-training | Adapt the update for a client without leaking private details. |
-| 5 · RL | Try a different opening. Can a listener recall the request? |
-| 6 · Evaluation & Deployment | Try a fresh brief without hints, then take it into a real meeting. |
-
-Start where you need practice. Ask for all six stages to try the whole pipeline. Checkpoints now use v4. The tutor has instructions to migrate v3 saves.
-
 ## 🍵 Pick something to brew
 
 Paste the [training instructions](Carbon-Distillation.txt) into your usual AI chat. **Don’t hit send yet.** Add your goal at the end, or borrow one below. The instructions are in Chinese and ask the tutor to respond in your language.

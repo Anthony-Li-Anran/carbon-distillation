@@ -17,21 +17,6 @@
 
 比如，先看 AI 打个样（SFT），再让它顺着你的做法找出卡点（在策略蒸馏）。等你觉得自己无敌了，撤掉提示，换道新题。**这回轮到你生成了。**
 
-## 🧠 大模型怎么训，你就怎么练
-
-假设你的目标是“明天的项目汇报，别再念 PPT”。
-
-| 训练阶段 | 这一轮你来做什么 |
-|---|---|
-| ① Pre-training · 预训练 | 从几句话里分清事实和猜测。 |
-| ② Mid-training · 中期训练 | 对照进度图和会议纪要，找出互相打架的地方。 |
-| ③ SFT · 监督微调 | 看一份示范，换个项目，按“进展、风险、请求”自己讲。 |
-| ④ Alignment / Post-training · 对齐与后训练 | 同样的进展，讲给同事和客户听。哪些细节该换，哪些风险不能省？ |
-| ⑤ RL · 强化学习 | 只换开场，听众能不能复述你希望他们做的事？拿真实反馈决定留哪版。 |
-| ⑥ Evaluation & Deployment · 评估与部署 | 换份材料，关掉提示独立讲。再去开会，回来复盘。 |
-
-想全程体验就说 **“按六阶段带我练项目汇报，每次等我做完再继续。”** 赶时间就直接说卡在哪，已经会的跳过。没有真实听众，模拟反馈会单独标注。
-
 ## 🍵 开炉！你今天想练什么？
 
 打开平时用的 AI，把[这份训练指令](Carbon-Distillation.txt)全文粘进聊天框。**先别按发送。** 在末尾写上你想学什么，或者挑一句下面的开场白，一起发出去。
@@ -160,8 +145,6 @@
 
 说一句 **“今天先到这，给我存个档。”** 把 AI 返回的整段文字复制到自己的笔记里。看见一堆大括号也别慌，那是给下一个 AI 看的。
 
-新版存档用 v4。带着旧版 v3 来也能按规则迁移，阶段不明确时 AI 会先问你。
-
 新对话里贴上[训练指令](Carbon-Distillation.txt)和存档，再说 **“接着上次练。”** 原来的附件可能要重新上传。存档由你保管，里面可能有个人信息，别顺手发到公开评论区。
 
 <details>
@@ -207,8 +190,8 @@
 <details>
 <summary>📜 想拆开炉子看看？训练协议、测试和版本说明</summary>
 
-- [Skill 入口](SKILL.md) · [六阶段协议](references/lifecycle.md) · [训练调度](references/control.md) · [训练分析](references/analytics.md)
-- [学习状态](references/state.md) · [Checkpoint JSON Schema v4](references/checkpoint.schema.json)
+- [Skill 入口](SKILL.md) · [八阶段协议](references/lifecycle.md) · [训练调度](references/control.md) · [训练分析](references/analytics.md)
+- [学习状态](references/state.md) · [Checkpoint JSON Schema v3](references/checkpoint.schema.json)
 - [版本说明](CHANGELOG.md) · [对话测试场景](tests/scenarios.md)
 
 目前做过模拟对话和安装包检查。不同 AI 执行同一份指令时可能有差异，长期学习效果仍待验证。存档校验能查出字段写错，查不出你有没有偷偷瞄答案。
