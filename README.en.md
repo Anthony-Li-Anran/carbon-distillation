@@ -1,26 +1,33 @@
 ![Carbon Distillation · 碳基蒸馏](assets/creation-parchment.png)
 
-# <img src="assets/logo.png" width="42" height="42" align="absmiddle" alt=""> Carbon Distillation · 碳基蒸馏
+<h1 align="center">This time, we’re the student model. Let’s distill AI!</h1>
 
-[中文](README.md) · [Download the Skill](https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip) · [Chat instructions](Carbon-Distillation.txt) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+<p align="center">
+  <a href="https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Anthony-Li-Anran/carbon-distillation?label=release&amp;color=283B66&amp;labelColor=42352F"></a>
+  <a href="https://github.com/Anthony-Li-Anran/carbon-distillation/actions/workflows/check.yml"><img alt="Build checks" src="https://github.com/Anthony-Li-Anran/carbon-distillation/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-986032?labelColor=42352F"></a>
+  <a href="Carbon-Distillation.txt"><img alt="No runtime dependencies" src="https://img.shields.io/badge/dependencies-0-34685B?labelColor=42352F"></a>
+</p>
 
-**This time, we’re the student model. Let’s distill AI!**
+<p align="center"><strong><a href="README.md">中文</a>　·　<a href="Carbon-Distillation.txt">Copy the prompt</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip">Download Skill</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new">Share a recipe</a></strong></p>
 
 Everything makes sense while the AI is explaining it. Then you close the chat. *Wait, how do I start?*
 
-Carbon Distillation turns the conversation into practice. The AI offers hints when you get stuck, lets you pause to learn a missing concept, and steps back so you can try a new situation on your own.
+**Carbon Distillation** turns the conversation into practice. The AI offers hints when you get stuck, lets you pause to learn a missing concept, and steps back so you can try a new situation on your own.
 
 ## Try it in your usual chat
 
 Paste the [training instructions](Carbon-Distillation.txt) into the chat box. Before you hit send, add something you want to practice. The instructions are in Chinese and ask the tutor to reply in your language.
 
 ```text
-I want to explain an idea in 30 seconds. Be my audience. Tell me what you remember after my first attempt, then let me try again before you suggest a rewrite.
+I want to explain an idea in 30 seconds. Be my audience.
+Tell me what you remember after my first attempt, then let me try again before you suggest a rewrite.
 ```
 
 You can say “give me a hint,” “take me back to what we were doing,” or “try a different scenario without hints.” For creative work, ask to explore without scores.
 
-**Done for today?** Ask for a checkpoint and save the whole reply in your notes. In a fresh chat, paste the instructions and your checkpoint, then say “pick up where we left off.” Keep your notes private. Attachments may need to be uploaded again.
+> [!TIP]
+> **Done for today?** Ask for a checkpoint and save the whole reply in your notes. In a fresh chat, paste the instructions and your checkpoint, then say “pick up where we left off.” Keep your notes private. Attachments may need to be uploaded again.
 
 ## Training overview
 
@@ -60,13 +67,15 @@ Use `/checkpoint` to save without stopping. Restore a `/freeze` snapshot to star
 
 ## ⚗️ What did you distill?
 
-No coding required. A recipe that blew up is welcome too.
+<img align="right" width="88" src="assets/logo.png" alt="Carbon Distillation">
 
-- **Field notes** — What finally clicked when you closed the chat? Share the prompt or routine that helped.
-- **Datasets** — Bring original exercises, tricky examples or variations that expose a memorized answer. Tell us who they’re for and how others may reuse them.
-- **Lab mishaps** — Three days of practice and only the AI got better? Tell us where it went sideways.
+**No code required. Failed experiments welcome.** Pick a link to open a draft.
 
-[Share a recipe or dataset](https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new) in your own words. Leave out personal details and share only materials you have permission to publish.
+- [**Field notes ↗**](https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new?title=%5BField+notes%5D+&body=%2A%2AWhat+I+practiced%2A%2A%0A%0A%0A%2A%2AWhat+helped%2A%2A%0A%0A%0A%2A%2AWhat+I+did+independently%2A%2A%0A%0A)　What finally clicked once you closed the chat?
+- [**Dataset ↗**](https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new?title=%5BDataset%5D+&body=%2A%2AWho+it+helps%2A%2A%0A%0A%0A%2A%2ASamples+or+link%2A%2A%0A%0A%0A%2A%2ASource+and+reuse+terms%2A%2A%0A%0A)　Share original exercises that reveal a memorized answer.
+- [**Lab mishap ↗**](https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new?title=%5BLab+mishap%5D+&body=%2A%2AWhat+I+tried%2A%2A%0A%0A%0A%2A%2AWhat+happened%2A%2A%0A%0A%0A%2A%2AWhat+I+expected%2A%2A%0A%0A)　Three days of practice and only the AI got better?
+
+Issues are public. Use fictional examples and share only materials you can distribute.
 
 See the [contribution guide](CONTRIBUTING.md), [community resources](community/README.md) and [method template](methods/README.md).
 
