@@ -1,7 +1,7 @@
 interface:
   display_name: "Carbon Distillation · 碳基蒸馏"
-  short_description: "把零散对话组织成可恢复的学习训练，通过独立实践检验进步"
+  short_description: "用训练模型的方法练自己，跟着示范学，再关掉提示独立试"
   icon_small: "./assets/logo.png"
   icon_large: "./assets/logo.png"
   brand_color: "#173BC2"
-  default_prompt: "用 $carbon-distillation 帮我把学习目标变成一次可以随时暂停和恢复的训练。"
+  default_prompt: "用 $carbon-distillation 带我练一项技能。根据我的表现选择训练方法，最后换个新场景让我独立试试。"

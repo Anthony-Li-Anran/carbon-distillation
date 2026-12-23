@@ -17,7 +17,7 @@ CHAT = "Carbon-Distillation.txt"
 BASE = ["agents/openai.yaml", "assets/logo.png", "LICENSE", "SKILL.md", "methods/README.md", "community/README.md",
         "references/state.md", "references/control.md", "references/lifecycle.md",
         "references/analytics.md", "references/checkpoint.schema.json",
-        "references/checkpoint.example.json"]
+        "references/checkpoint.example.json", "references/checkpoint.opd.json"]
 
 
 def check(ok, message):
@@ -42,6 +42,21 @@ def verify(root):
     validator = Draft202012Validator(schema)
     sample = json.loads(read(root, "references/checkpoint.example.json"))
     validator.validate(sample)
+    branch = json.loads(read(root, "references/checkpoint.opd.json"))
+    validator.validate(branch)
+    check(branch["kind"] == "frozen" and branch["step"] == len(branch["evidence"]["log"])
+          and branch["cursor"]["help"] and branch["cursor"]["pending"], "Incomplete OPD branch")
+    core = body.split("## 按需扩展", 1)[0]
+    for cmd in ("sft", "distill", "opd", "process", "rl", "analyze"):
+        token = "/" + cmd
+        check(token in core and token in meta["description"], "Missing command " + token)
+        if cmd != "analyze":
+            card = read(root, "methods/" + cmd + ".md")
+            for field in (token, "适用条件", "活动做法", "观察证据", "退出条件"):
+                check(field in card, f"{cmd} missing {field}")
+        if (root / "README.md").exists():
+            for guide in ("README.md", "README.en.md"):
+                check(token in read(root, guide), f"{guide} missing {token}")
     validator.validate(json.loads(next(line for line in body.splitlines()
                                        if line.startswith('{"format"'))))
     for key in sample:

@@ -13,13 +13,57 @@
 
 <p align="center"><em>It all made sense five minutes ago. Then I closed the chat.</em></p>
 
-**Carbon Distillation** gives your AI a job as a practice partner. You’re the small carbon-based model, powered by snacks, sleep, and the occasional breakthrough.
+**Train yourself with techniques borrowed from model training.** AI is the teacher. You’re the small carbon-based model, powered by snacks, sleep, and the occasional breakthrough.
 
-You try first. The AI offers a hint when you get stuck. Once you think you’ve got it, the hints disappear and the situation changes.
+Start with a worked example (SFT). Get feedback at the point where your own attempt went off course (on-policy distillation). Then try a fresh task with hints off. **Your turn to generate.**
 
 ## 🍵 Pick something to brew
 
 Paste the [training instructions](Carbon-Distillation.txt) into your usual AI chat. **Don’t hit send yet.** Add your goal at the end, or borrow one below. The instructions are in Chinese and ask the tutor to respond in your language.
+
+### 🧬 Fine-tune yourself. No GPU shopping required.
+
+Add this line to the training instructions above.
+
+```text
+/sft Teach me to turn a rambling announcement into one actionable sentence. Show me one, then give me a fresh one and wait.
+```
+
+**Illustrative run with invented practice material**
+
+> **AI · SFT · T1 → T2** “Since we’re moving desks, it would be great if everyone could return their old pass to Lin by Friday.” → “Everyone, return your old pass to Lin by Friday.” Cut the pleasantries, keep the conditions. Your turn.<br>
+> “To help us plan seating, anyone who hasn’t chosen a session yet should reply in the group chat by 3 pm today with morning or afternoon.”<br>
+>
+> **You** Everyone, reply in the group chat by 3 pm today with morning or afternoon.<br>
+>
+> **AI · Step 1 · T2 · OPD** I signed up yesterday. Does “everyone” mean I need to do it again? Try changing just the opening.<br>
+>
+> **You** If you haven’t picked a session yet, reply in the group chat by 3 pm today with morning or afternoon.<br>
+>
+> **AI · Step 2 · T2 → V1** Great, I can go back to lurking. You had a hint on that draft. Try this event page on your own.<br>
+> “Registration has closed. Only people who received a waitlist offer need to act. Unconfirmed spots expire at 8 pm tonight. The confirmation button is under My Events in the app.”
+
+The tutor switched from **SFT** to **OPD**, working from the exact word you chose. Two drafts count as two attempts on one sample. The next task checks independence.
+
+| Ask for | What changes | Shortcut |
+|---|---|---|
+| A missing prerequisite | Fill the gap and return to the task | `/pretrain` |
+| A demonstration | Study one example, then try another | `/sft` |
+| A decision rule | Compare two options, then flip one condition | `/distill` |
+| Feedback on my approach | Repair the first consequential fork in your attempt | `/opd` |
+| A process check | Inspect intermediate work, then remove the checks | `/process` |
+| Room to experiment | Agree on a success signal, vary one choice and compare costs | `/rl` |
+| A training review | Inspect the evidence and suggest a change | `/analyze` |
+
+The tutor picks automatically. You can also [bring your own method](methods/README.md).
+
+### Same score, different practice
+
+Two people get two out of four comparable tasks right. One keeps addressing everyone when only a subgroup needs to act. Try a pair of examples that differ by a single qualifier. The other understands the rule but drops different details each time. Check time pressure, try a checklist, then remove it. If both ace announcements but stumble on invitations, check difficulty and sample new contexts.
+
+That’s the intuition behind the **bias–variance tradeoff** here. Keep moving in a direction when comparable attempts support it (Momentum). Take smaller steps on the particular skill that fluctuates (Adam). These are teaching analogies. Nobody is measuring gradients in your head.
+
+## 🍱 Pick another goal
 
 **📚 Finals in three days. All the knowledge is safely stored in my Downloads folder.**
 

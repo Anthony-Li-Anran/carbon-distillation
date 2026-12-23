@@ -1,0 +1,50 @@
+{
+  "format": "carbon-distillation",
+  "version": 3,
+  "id": "R1-s1-c1",
+  "kind": "frozen",
+  "label": "等第二稿",
+  "parent": null,
+  "run": "R1",
+  "status": "active",
+  "phase": "P4",
+  "step": 1,
+  "config": {
+    "goal": "压缩通知",
+    "criteria": "独立保留执行条件并删掉客套",
+    "tools": "不看范例",
+    "budget": null,
+    "changes": []
+  },
+  "cursor": {
+    "main": "SFT 仿做后转新情境独立验证",
+    "stack": [],
+    "pending": "T2 原文：为了方便安排座位，还没选场次的同学，麻烦今天下午三点前在群里回复上午场或下午场。首稿：请大家今天下午三点前在群里回复上午场或下午场。待改开头。",
+    "help": "T1 示范删客套保留条件；T2 首稿后追问已报名者是否需重复报名",
+    "needs": []
+  },
+  "data": {
+    "plan": "示范、仿做、撤助验证",
+    "actual": "T 2，用户提交 1 次",
+    "reserve": "尚未启用",
+    "samples": [
+      "T1 自拟 门卡通知 示范已见",
+      "T2 自拟 场次登记 已见，首稿后提示"
+    ]
+  },
+  "evidence": {
+    "baseline": null,
+    "log": [
+      "1 T2 示范后 首稿保留时间渠道选项，扩大了受众"
+    ],
+    "unknown": [
+      "独立保留受众限定"
+    ]
+  },
+  "strategy": {
+    "method": "SFT 内嵌 OPD，等待局部修订",
+    "reason": "Step 1 大家扩大了受众，单次无趋势",
+    "expect": "修订保留受众限定，仍遗漏则对比两种受众",
+    "next": "等待 T2 第二稿，修正后撤助，用未见 V 验证"
+  }
+}

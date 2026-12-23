@@ -2,6 +2,7 @@ checkpoints/
 *.json
 !references/checkpoint.schema.json
 !references/checkpoint.example.json
+!references/checkpoint.opd.json
 dist/
 *.zip
 .env*
