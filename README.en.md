@@ -48,6 +48,9 @@ The tutor switched from **SFT** to **OPD**, working from the exact word you chos
 | Ask for | What changes | Shortcut |
 |---|---|---|
 | A missing prerequisite | Fill the gap and return to the task | `/pretrain` |
+| Combine skills | Practice the weak link, then try the whole task again | `/midtrain` |
+| A worked solution | Fill in one missing step, then try without scaffolding | `/trace` |
+| Revisit a past struggle | Try a fresh variation before reviewing old work | `/replay` |
 | A demonstration | Study one example, then try another | `/sft` |
 | A decision rule | Compare two options, then flip one condition | `/distill` |
 | Feedback on my approach | Repair the first consequential fork in your attempt | `/opd` |
@@ -56,6 +59,8 @@ The tutor switched from **SFT** to **OPD**, working from the exact word you chos
 | A training review | Inspect the evidence and suggest a change | `/analyze` |
 
 The tutor picks automatically. You can also [bring your own method](methods/README.md).
+
+**Quick check** · Ask for `/help` to see the essentials or `/help 全部` for every command. Try `/eval` to adjust practice and `/benchmark` for a fresh, independent test.
 
 ### Same score, different practice
 

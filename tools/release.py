@@ -47,7 +47,7 @@ def verify(root):
     check(branch["kind"] == "frozen" and branch["step"] == len(branch["evidence"]["log"])
           and branch["cursor"]["help"] and branch["cursor"]["pending"], "Incomplete OPD branch")
     core = body.split("## 按需扩展", 1)[0]
-    for cmd in ("sft", "distill", "opd", "process", "rl", "analyze"):
+    for cmd in ("sft", "distill", "trace", "opd", "process", "rl", "analyze"):
         token = "/" + cmd
         check(token in core and token in meta["description"], "Missing command " + token)
         if cmd != "analyze":
@@ -70,6 +70,11 @@ def verify(root):
     bad = deepcopy(sample)
     bad["cursor"]["stack"] = [42]
     check(not validator.is_valid(bad), "Invalid return stack")
+    commands = set(re.findall(r"/[a-z]+", core.split("## Training Run")[0]))
+    if (root / "README.md").exists():
+        for guide in ("README.md", "README.en.md"):
+            documented = set(re.findall(r"`(/[a-z]+)`", read(root, guide)))
+            check(commands == documented, f"{guide}: command mismatch {commands ^ documented}")
     for file in root.rglob("*.md"):
         for target in re.findall(r"\]\(([^)]+)\)", file.read_text(encoding="utf-8")):
             if target.startswith(("https://", "http://", "#")):
