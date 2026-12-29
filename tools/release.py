@@ -17,7 +17,8 @@ CHAT = "Carbon-Distillation.txt"
 BASE = ["agents/openai.yaml", "assets/logo.png", "LICENSE", "SKILL.md", "methods/README.md", "community/README.md",
         "references/state.md", "references/control.md", "references/lifecycle.md",
         "references/analytics.md", "references/checkpoint.schema.json",
-        "references/checkpoint.example.json", "references/checkpoint.opd.json"]
+        "references/checkpoint.example.json", "references/checkpoint.opd.json",
+        "docs/index.html", "tools/board.py"]
 
 
 def check(ok, message):
@@ -75,6 +76,16 @@ def verify(root):
         for guide in ("README.md", "README.en.md"):
             documented = set(re.findall(r"`(/[a-z]+)`", read(root, guide)))
             check(commands == documented, f"{guide}: command mismatch {commands ^ documented}")
+    board_html = read(root, "docs/index.html")
+    check('<script id="cd-embedded-data" type="application/json">null</script>' in board_html,
+          "docs/index.html missing cd-embedded-data injection slot")
+    if (root / "board").is_dir():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("cd_board_tool", root / "tools" / "board.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        expected_html = mod.render_bundle(root / "board")
+        check(board_html == expected_html, "Stale docs/index.html. Run python tools/board.py --build")
     for file in root.rglob("*.md"):
         for target in re.findall(r"\]\(([^)]+)\)", file.read_text(encoding="utf-8")):
             if target.startswith(("https://", "http://", "#")):
@@ -84,6 +95,12 @@ def verify(root):
 
 
 def main(build):
+    if build and (ROOT / "board").is_dir():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("cd_board_tool", ROOT / "tools" / "board.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.build_bundle(ROOT / "docs" / "index.html", check_only=False)
     body = read(ROOT, "SKILL.md").split("---", 2)[2]
     portable, _ = body.split("## 按需扩展", 1)
     text = (portable.strip() + "\n").encode()

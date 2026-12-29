@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="parchment">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Carbon Distillation · 碳基蒸馏训练监控台</title>
+  <!--__CD_INLINE_CSS__-->
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Global drag-and-drop overlay -->
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <div class="drop-overlay-inner">
+      <svg class="drop-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 8h12M20 8v10l-9 18a4 4 0 0 0 3.6 5.8h18.8A4 4 0 0 0 37 36l-9-18V8"/>
+        <path d="M15 31c4-2 8 2 12 0s5-1 7 0"/>
+      </svg>
+      <p id="drop-overlay-text">松开即可导入碳基存档</p>
+    </div>
+  </div>
+
+  <!-- Top Workbench Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-emblem" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+          <path d="M15.5 10h9M17.5 10v7l-6.3 12.2a2.2 2.2 0 0 0 2 3.2h13.6a2.2 2.2 0 0 0 2-3.2L22.5 17v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13.5 26.2c2.5-1.5 5 1.5 7.5 0s4-0.8 5.6 0.2" fill="none" stroke="var(--accent-indep)" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="20" cy="14" r="1.4" fill="var(--accent-assist)"/>
+        </svg>
+        <div class="brand-copy">
+          <h1 id="brand-title">碳基蒸馏 · 训练监控台</h1>
+          <p id="brand-tagline" class="brand-tagline">咖啡可以掺水，独立完成的记录不能。</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-import" class="btn btn-primary" type="button"></button>
+        <button id="btn-model-card" class="btn btn-accent" type="button"></button>
+        <button id="btn-theme" class="btn btn-ghost" type="button" aria-label="Toggle theme"></button>
+        <button id="btn-lang" class="btn btn-ghost btn-mono" type="button" aria-label="Toggle language"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Source mode strip + quick selector -->
+  <div class="mode-strip" id="mode-strip">
+    <div class="mode-strip-inner">
+      <div class="mode-meta">
+        <span id="mode-badge" class="mode-badge"></span>
+        <span id="mode-hint" class="mode-hint"></span>
+      </div>
+      <div class="mode-controls">
+        <label class="demo-select-wrap" id="demo-switcher-wrap">
+          <span id="demo-switcher-label" class="sr-label"></span>
+          <select id="demo-select" class="select-compact"></select>
+        </label>
+        <button id="btn-reset-demo" class="btn-link" type="button" hidden></button>
+      </div>
+    </div>
+  </div>
+
+  <main class="workspace" id="workspace">
+    <!-- Hero Run Telemetry Ledger -->
+    <section class="panel hero-panel" aria-labelledby="hero-goal">
+      <div class="hero-top">
+        <div class="hero-identity">
+          <div class="hero-ids">
+            <span class="chip chip-mono" id="hero-run">RUN R1</span>
+            <span class="chip chip-mono" id="hero-id">R1-s0-c1</span>
+            <span class="chip" id="hero-kind">export</span>
+            <span class="chip chip-label" id="hero-label" hidden></span>
+            <span class="hero-parent" id="hero-parent"></span>
+          </div>
+          <h2 id="hero-goal" class="hero-goal"></h2>
+        </div>
+
+        <div class="hero-right">
+          <div class="step-readout">
+            <span class="step-caption" id="hero-step-label">STEP</span>
+            <span class="step-value" id="hero-step">0</span>
+          </div>
+          <div class="wax-seal" id="hero-seal" aria-live="polite">
+            <span class="wax-seal-text" id="hero-seal-text"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions-bar">
+        <div class="hero-status-line">
+          <button id="btn-doctor" class="doctor-pill" type="button"></button>
+          <span class="evidence-mini" id="hero-ev-summary"></span>
+        </div>
+        <div class="hero-utility-btns">
+          <button id="btn-copy-resume" class="btn btn-sm btn-ghost" type="button"></button>
+          <button id="btn-download-json" class="btn btn-sm btn-ghost" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Checkpoint Lineage DAG (always prominent when > 1 node, compact notice when 1) -->
+    <section class="panel lineage-panel" id="lineage-panel">
+      <div class="panel-header">
+        <div>
+          <h3 id="sec-lineage"></h3>
+          <p class="panel-sub" id="sec-lineage-sub"></p>
+        </div>
+        <div class="panel-tools">
+          <div class="lineage-legend" id="lineage-legend">
+            <span class="leg-item"><i class="leg-dot leg-export"></i><span id="leg-export"></span></span>
+            <span class="leg-item"><i class="leg-dot leg-frozen"></i><span id="leg-frozen"></span></span>
+            <span class="leg-item"><i class="leg-dot leg-active"></i><span id="leg-active"></span></span>
+            <span class="leg-item" id="leg-diff-wrap" hidden><i class="leg-dot leg-diff"></i><span id="leg-diff"></span></span>
+          </div>
+          <button id="btn-toggle-diff" class="btn btn-sm btn-ghost" type="button"></button>
+        </div>
+      </div>
+
+      <div id="lineage-graph-wrap" class="lineage-graph-wrap"></div>
+
+      <!-- Diff Drawer (inline inside lineage panel) -->
+      <div id="diff-panel" class="diff-panel" hidden>
+        <div class="diff-controls">
+          <div class="diff-title-wrap">
+            <strong id="diff-title"></strong>
+            <span class="diff-hint" id="diff-pick-hint"></span>
+          </div>
+          <div class="diff-selects">
+            <label><span id="diff-base-label"></span> <select id="diff-select-a" class="select-compact"></select></label>
+            <span class="diff-arrow" aria-hidden="true">→</span>
+            <label><span id="diff-target-label"></span> <select id="diff-select-b" class="select-compact"></select></label>
+          </div>
+        </div>
+        <div id="diff-body" class="diff-body"></div>
+      </div>
+    </section>
+
+    <!-- P0-P7 Lifecycle Track + Config Ledger -->
+    <section class="panel lifecycle-panel">
+      <div class="panel-header">
+        <div>
+          <h3 id="sec-lifecycle"></h3>
+          <p class="panel-sub" id="sec-lifecycle-sub"></p>
+        </div>
+      </div>
+      <div id="lifecycle-track" class="lifecycle-track" role="list"></div>
+      <div class="phase-detail" id="phase-detail"></div>
+      <dl class="config-grid" id="config-grid"></dl>
+    </section>
+
+    <!-- Main Asymmetric Two-Column Ledger -->
+    <div class="ledger-grid">
+      <!-- Left Column: Honest Evidence Split + Timeline -->
+      <section class="panel evidence-panel">
+        <div class="panel-header">
+          <div>
+            <h3 id="sec-evidence"></h3>
+            <p class="panel-sub" id="sec-evidence-sub"></p>
+          </div>
+        </div>
+
+        <div class="meter-block" id="evidence-meter"></div>
+
+        <div class="baseline-bar" id="baseline-bar"></div>
+        <div class="advisory-bar" id="evidence-advisory" hidden></div>
+
+        <div class="filter-tabs" role="tablist" id="evidence-filters">
+          <button type="button" class="tab-btn is-active" data-filter="all" id="ev-filter-all"></button>
+          <button type="button" class="tab-btn" data-filter="independent" id="ev-filter-indep"></button>
+          <button type="button" class="tab-btn" data-filter="assisted" id="ev-filter-assist"></button>
+          <button type="button" class="tab-btn" data-filter="unspecified" id="ev-filter-unspec"></button>
+        </div>
+
+        <ol class="evidence-list" id="evidence-list"></ol>
+      </section>
+
+      <!-- Right Column: Cockpit (Cursor Stack + Strategy + Unknowns) -->
+      <section class="panel cockpit-panel">
+        <div class="panel-header">
+          <div>
+            <h3 id="sec-cockpit"></h3>
+            <p class="panel-sub" id="sec-cockpit-sub"></p>
+          </div>
+        </div>
+
+        <div class="cockpit-group">
+          <div class="kv-item">
+            <span class="kv-key" id="lbl-cur-main"></span>
+            <p class="kv-val" id="val-cur-main"></p>
+          </div>
+          <div class="kv-item kv-pending">
+            <span class="kv-key" id="lbl-cur-pending"></span>
+            <p class="kv-val" id="val-cur-pending"></p>
+          </div>
+          <div class="kv-row">
+            <div class="kv-item">
+              <span class="kv-key" id="lbl-cur-help"></span>
+              <p class="kv-val kv-muted" id="val-cur-help"></p>
+            </div>
+            <div class="kv-item">
+              <span class="kv-key" id="lbl-cur-needs"></span>
+              <div id="val-cur-needs" class="kv-val"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cockpit-group">
+          <h4 class="sub-head" id="lbl-cur-stack"></h4>
+          <div id="val-cur-stack" class="stack-frames"></div>
+        </div>
+
+        <div class="cockpit-group strategy-box">
+          <div class="strategy-grid">
+            <div class="kv-item">
+              <span class="kv-key" id="lbl-strat-method"></span>
+              <p class="kv-val strong" id="val-strat-method"></p>
+            </div>
+            <div class="kv-item">
+              <span class="kv-key" id="lbl-strat-reason"></span>
+              <p class="kv-val" id="val-strat-reason"></p>
+            </div>
+            <div class="kv-item">
+              <span class="kv-key" id="lbl-strat-expect"></span>
+              <p class="kv-val" id="val-strat-expect"></p>
+            </div>
+            <div class="kv-item kv-next">
+              <span class="kv-key" id="lbl-strat-next"></span>
+              <p class="kv-val" id="val-strat-next"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cockpit-group">
+          <h4 class="sub-head unk-head" id="lbl-unk-title"></h4>
+          <ul id="val-unknowns" class="unknown-list"></ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- T / V / B Dataset Exposure & Leakage Matrix -->
+    <section class="panel dataset-panel">
+      <div class="panel-header">
+        <div>
+          <h3 id="sec-dataset"></h3>
+          <p class="panel-sub" id="sec-dataset-sub"></p>
+        </div>
+      </div>
+
+      <div class="data-summary-row" id="data-summary-row"></div>
+      <div class="tvb-grid" id="tvb-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span id="footer-text"></span>
+      <span class="footer-links">
+        <a href="https://github.com/Anthony-Li-Anran/carbon-distillation" target="_blank" rel="noopener noreferrer" id="footer-repo"></a>
+        <a href="https://github.com/Anthony-Li-Anran/carbon-distillation/blob/main/references/checkpoint.schema.json" target="_blank" rel="noopener noreferrer" id="footer-schema"></a>
+      </span>
+      <code class="footer-cmd" id="footer-cmd"></code>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Import Modal -->
+  <div id="modal-import" class="modal" role="dialog" aria-modal="true" aria-labelledby="import-title" hidden>
+    <div class="modal-backdrop" data-close="modal-import"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="import-title"></h3>
+        <button type="button" class="icon-close" data-close="modal-import" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-desc" id="import-desc"></p>
+      <textarea id="import-textarea" class="import-textarea" rows="9" spellcheck="false"></textarea>
+      <div class="import-file-row">
+        <label class="file-btn">
+          <span id="import-file-label"></span>
+          <input id="import-file-input" type="file" accept=".json,.txt,.md,application/json,text/plain" multiple>
+        </label>
+      </div>
+      <div id="import-feedback" class="import-feedback" hidden></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close="modal-import" id="import-cancel"></button>
+        <button type="button" class="btn btn-ghost" id="import-btn-append"></button>
+        <button type="button" class="btn btn-primary" id="import-btn-replace"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Schema Doctor Modal -->
+  <div id="modal-doctor" class="modal" role="dialog" aria-modal="true" aria-labelledby="doctor-title" hidden>
+    <div class="modal-backdrop" data-close="modal-doctor"></div>
+    <div class="modal-card modal-narrow">
+      <div class="modal-head">
+        <h3 id="doctor-title"></h3>
+        <button type="button" class="icon-close" data-close="modal-doctor" aria-label="Close">&times;</button>
+      </div>
+      <div id="doctor-body" class="doctor-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" data-close="modal-doctor" id="doctor-close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Model Card PNG Studio Modal -->
+  <div id="modal-card" class="modal" role="dialog" aria-modal="true" aria-labelledby="card-title" hidden>
+    <div class="modal-backdrop" data-close="modal-card"></div>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="card-title"></h3>
+        <button type="button" class="icon-close" data-close="modal-card" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-desc" id="card-desc"></p>
+      <div class="studio-grid">
+        <div class="studio-controls">
+          <div class="form-field">
+            <label for="card-alias" id="lbl-card-alias"></label>
+            <input id="card-alias" type="text" class="text-input" maxlength="40">
+          </div>
+          <div class="form-field">
+            <span class="field-label" id="lbl-card-ratio"></span>
+            <div class="radio-group">
+              <button type="button" class="seg-btn is-active" data-ratio="3:4" id="btn-ratio-34"></button>
+              <button type="button" class="seg-btn" data-ratio="16:9" id="btn-ratio-169"></button>
+            </div>
+          </div>
+          <div class="form-field">
+            <span class="field-label" id="lbl-card-theme"></span>
+            <div class="radio-group">
+              <button type="button" class="seg-btn is-active" data-ctheme="parchment" id="btn-ctheme-parchment"></button>
+              <button type="button" class="seg-btn" data-ctheme="dark" id="btn-ctheme-dark"></button>
+            </div>
+          </div>
+          <div class="form-field switch-row">
+            <label class="switch-label">
+              <input id="card-privacy" type="checkbox" checked>
+              <span id="lbl-card-privacy"></span>
+            </label>
+            <p class="field-hint" id="hint-card-privacy"></p>
+          </div>
+          <div class="form-field switch-row">
+            <label class="switch-label">
+              <input id="card-mask-goal" type="checkbox">
+              <span id="lbl-card-mask-goal"></span>
+            </label>
+          </div>
+          <p class="studio-disclaimer" id="card-disclaimer"></p>
+          <div class="studio-actions">
+            <button type="button" class="btn btn-primary" id="card-btn-download"></button>
+            <button type="button" class="btn btn-ghost" id="card-btn-copy"></button>
+          </div>
+        </div>
+        <div class="studio-preview">
+          <canvas id="model-card-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded snapshot slot (populated by tools/board.py; stays null on GitHub Pages) -->
+  <script id="cd-embedded-data" type="application/json">null</script>
+  <!--__CD_INLINE_JS__-->
+</body>
+</html>

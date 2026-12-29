@@ -9,7 +9,7 @@
   <a href="Carbon-Distillation.txt"><img alt="No runtime dependencies" src="https://img.shields.io/badge/dependencies-0-34685B?labelColor=42352F"></a>
 </p>
 
-<p align="center"><strong><a href="README.en.md">English</a>　·　<a href="Carbon-Distillation.txt">复制训练指令</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip">下载 Skill</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new">分享蒸馏配方</a></strong></p>
+<p align="center"><strong><a href="README.en.md">English</a>　·　<a href="Carbon-Distillation.txt">复制训练指令</a>　·　<a href="https://anthony-li-anran.github.io/carbon-distillation/">训练监控台</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip">下载 Skill</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new">分享蒸馏配方</a></strong></p>
 
 <p align="center"><em>AI 讲的时候，懂了。关掉对话框，第一步是啥来着？</em></p>
 
@@ -147,6 +147,15 @@
 
 新对话里贴上[训练指令](Carbon-Distillation.txt)和存档，再说 **“接着上次练。”** 原来的附件可能要重新上传。存档由你保管，里面可能有个人信息，别顺手发到公开评论区。
 
+## 📊 碳基训练监控台（零依赖 · `/board`）
+
+想把一堆大括号变成真正的「碳基 TensorBoard」？打开 [**在线训练监控台 ↗**](https://anthony-li-anran.github.io/carbon-distillation/)，粘贴整段 AI 对话或拖入 `checkpoint.json`（全部解析都在浏览器本地完成，绝不上传）：
+
+- **诚实分轨，不造假百分比**：P0–P7 生命周期轨道、独立 vs 受助证据分轨统计、T/V/B 样本暴露与防泄漏提示、返回栈与未验证缺口一目了然。
+- **血统分支与版本 Diff**：把多份导出与 `/freeze` 冻结件画成 `parent → id` 有向图，点击任意两节点对比证据增减与策略变化。
+- **双主题 + 一键导出模型卡**：默认羊皮纸炼金实验台，右上角一键切换暗夜 TensorBoard；支持导出 **3:4 竖版（小红书/朋友圈）** 和 **16:9 横版（X/GitHub）** 高清 PNG 模型卡，内置「隐私脱敏」开关。
+- **AI 宿主直接内嵌预览**：Skill 安装包内置零依赖 `tools/board.py` 与离线模板 `docs/index.html`。在 WorkBuddy、DeepSeek Harness、Codex、Claude Code 或 Antigravity 里说 `/board`（或运行 `python tools/board.py checkpoints/ -o checkpoints/carbon-board.html`），即可生成单文件 HTML 直接在宿主预览窗里看。
+
 <details>
 <summary>🎛️ 想亲手调参？展开看 Skill 安装和命令小抄</summary>
 
@@ -161,6 +170,7 @@
 | 这一步我连题目都没看懂，先补基础 | `/pretrain` |
 | 懂了，回主线继续 | `/back` · `/train` |
 | 我到底会了什么？拿记录给我看 | `/status` · `/log` |
+| 打开可视化训练面板或导出模型卡 | `/board` |
 | 先摸个底，再来场独立测验 | `/eval` · `/benchmark` |
 | 去真店里试试，回来再练卡住的地方 | `/deploy` · `/replay` |
 | 边练边存、暂停存档、从存档继续 | `/checkpoint` · `/pause` · `/resume` |
