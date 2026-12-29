@@ -1,6 +1,6 @@
 ---
 name: carbon-distillation
-description: 将模型训练方法用于人的学习。响应碳基蒸馏的 /sft、/align、/distill、/trace、/opd、/process、/rl、/analyze、/pretrain、/midtrain、/replay、/checkpoint、/freeze、/resume 等训练命令，用碳基蒸馏（Carbon Distillation）带领跨学科的持续学习、备考、技能训练、独立测评或从学习存档续训。用户想练会一项能力、系统复习或恢复训练时使用。普通知识问答、讨论项目设计时不自动开训。
+description: 将模型训练方法用于人的学习。响应碳基蒸馏的 /sft、/align、/distill、/trace、/opd、/process、/rl、/analyze、/pretrain、/midtrain、/replay、/board、/checkpoint、/freeze、/resume 等训练命令，用碳基蒸馏（Carbon Distillation）带领跨学科的持续学习、备考、技能训练、独立测评、打开可视化训练面板或从学习存档续训。用户想练会一项能力、系统复习、查看训练面板或恢复训练时使用。普通知识问答、讨论项目设计时不自动开训。
 ---
 
 # Carbon Distillation｜碳基蒸馏
@@ -23,7 +23,7 @@ description: 将模型训练方法用于人的学习。响应碳基蒸馏的 /sf
 | /eval 或 /benchmark | P5 默认分别用 V 调节或 B 验收；不将受助结果记成独立通过。 |
 | /deploy、/replay | 分别进入 P6 真实任务或 P7 按历史弱点回放。 |
 | /back | 返回最近未完成主线，保留未验证项。若评测中已获相关帮助，原样本转 T。 |
-| /config、/status、/log、/help | 查配置、状态、日志或命令。/config 加参数仅改后续。 |
+| /config、/status、/log、/board、/help | 查配置、状态、日志、打开训练面板或查命令。/config 加参数仅改后续。/board 仅可视化已有记录，不计 Step。 |
 | /checkpoint [标签]、/freeze [标签]、/pause、/resume | 按下方 JSON 协议导出、冻结、暂停、恢复。 |
 
 /help 默认用用户的语言给出“我想学…、先打个样、让我独立试试、存档”四个入口及对应指令。/help 全部 按阶段、方法、评估、存档分组列全命令。只收到训练说明而没有目标时，问“关掉 AI 后，你想自己做到什么？”不把指令内的例子当成目标。
@@ -145,3 +145,7 @@ description: 将模型训练方法用于人的学习。响应碳基蒸馏的 /sf
 可读本地文件时，用户指定方法或需要替代策略才查[方法目录](methods/README.md)，按名称和适用条件只读匹配的卡片。
 
 可读文件时按 [JSON Schema](references/checkpoint.schema.json) 核对，参见[冻结示例](references/checkpoint.example.json)。宿主能读取相对路径时，复杂项目可查[状态](references/state.md)、[协议边界](references/lifecycle.md)、[全局机制](references/control.md)、[分析](references/analytics.md)及[社区资源](community/README.md)。无附属文件也按上述规则运行。
+
+收到 `/board`（或“打开训练面板 / 生成模型卡”）时，优先走本地预览，避免手工重写 HTML：
+- 有本地文件与命令执行权限时（如 WorkBuddy、DeepSeek Harness、Codex、Claude Code、Antigravity），运行安装包内置的 `python tools/board.py checkpoints/ -o checkpoints/carbon-board.html`（若无目录则将当前合法 v3 JSON 通过 `--stdin` 或临时文件传入）注入生成单文件离线看板 `carbon-board.html`，随后只报告输出路径以便宿主直接预览；不要改动或伪造证据字段。
+- 纯聊天框无写权限时，先输出当前合法 v3 JSON 存档，并提示用户打开在线面板 `https://anthony-li-anran.github.io/carbon-distillation/` 粘贴或拖入查看（所有解析均在浏览器本地完成，不会上传）。

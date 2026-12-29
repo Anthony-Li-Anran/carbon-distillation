@@ -9,7 +9,7 @@
   <a href="Carbon-Distillation.txt"><img alt="No runtime dependencies" src="https://img.shields.io/badge/dependencies-0-34685B?labelColor=42352F"></a>
 </p>
 
-<p align="center"><strong><a href="README.md">中文</a>　·　<a href="Carbon-Distillation.txt">Copy the prompt</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip">Download Skill</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new">Share a recipe</a></strong></p>
+<p align="center"><strong><a href="README.md">中文</a>　·　<a href="Carbon-Distillation.txt">Copy the prompt</a>　·　<a href="https://anthony-li-anran.github.io/carbon-distillation/">Training Board</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip">Download Skill</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new">Share a recipe</a></strong></p>
 
 <p align="center"><em>It all made sense five minutes ago. Then I closed the chat.</em></p>
 
@@ -131,6 +131,15 @@ Say **“Pause and give me a checkpoint.”** Save the whole reply in your notes
 
 In a fresh chat, paste the [instructions](Carbon-Distillation.txt) and your checkpoint, then say **“Pick up where we left off.”** You may need to reattach files. Keep personal checkpoints private.
 
+## 📊 Carbon Training Board (Zero-dep · `/board`)
+
+Turn those curly braces into a local-first **Carbon TensorBoard**. Open the [**live Training Board ↗**](https://anthony-li-anran.github.io/carbon-distillation/), paste a raw AI chat reply or drop `checkpoint.json` files (100% local parsing — nothing is uploaded):
+
+- **Honest telemetry, no fake mastery %**: P0–P7 lifecycle track, strictly separated Independent vs. Assisted evidence, T/V/B exposure & leakage matrix, return stack, and open gaps.
+- **Lineage DAG & semantic diff**: Visualize exports and `/freeze` branches as a `parent → id` graph, and diff any two snapshots side by side.
+- **Dual themes & Model Card PNG studio**: Switch between Parchment Alchemy Lab and Dark TensorBoard, then export crisp **3:4 Portrait** or **16:9 Landscape** PNG model cards with a built-in **Privacy Mask** toggle.
+- **Inline host preview**: The Skill archive bundles zero-dep `tools/board.py` and offline `docs/index.html`. Inside WorkBuddy, DeepSeek Harness, Codex, Claude Code, or Antigravity, ask for `/board` (or run `python tools/board.py checkpoints/ -o checkpoints/carbon-board.html`) to generate a single-file HTML preview right in your workspace.
+
 <details>
 <summary>🎛️ Prefer knobs and dials? Install the Skill and try the commands</summary>
 
@@ -145,6 +154,7 @@ A **run** tracks one goal. A **step** counts an actual attempt. Checking the log
 | Back up. I missed a prerequisite. | `/pretrain` |
 | Got it. Back to practice. | `/back` · `/train` |
 | What can I do on my own? Show me the receipts. | `/status` · `/log` |
+| Open the visual training board or export a Model Card | `/board` |
 | Check my progress, then test me without hints | `/eval` · `/benchmark` |
 | Head to a real café, then revisit the tricky parts | `/deploy` · `/replay` |
 | Save, pause, or resume | `/checkpoint` · `/pause` · `/resume` |
