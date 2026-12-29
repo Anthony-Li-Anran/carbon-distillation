@@ -9,7 +9,7 @@
   <a href="Carbon-Distillation.txt"><img alt="No runtime dependencies" src="https://img.shields.io/badge/dependencies-0-34685B?labelColor=42352F"></a>
 </p>
 
-<p align="center"><strong><a href="README.md">中文</a>　·　<a href="Carbon-Distillation.txt">Copy the prompt</a>　·　<a href="https://anthony-li-anran.github.io/carbon-distillation/">Training Board</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip">Download Skill</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new">Share a recipe</a></strong></p>
+<p align="center"><strong><a href="README.md">中文</a>　·　<a href="Carbon-Distillation.txt">Copy the prompt</a>　·　<a href="docs/index.html">Training Board</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip">Download Skill</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new">Share a recipe</a></strong></p>
 
 <p align="center"><em>It all made sense five minutes ago. Then I closed the chat.</em></p>
 
@@ -133,8 +133,9 @@ In a fresh chat, paste the [instructions](Carbon-Distillation.txt) and your chec
 
 ## 📊 Carbon Training Board (Zero-dep · `/board`)
 
-Turn those curly braces into a local-first **Carbon TensorBoard**. Open the [**live Training Board ↗**](https://anthony-li-anran.github.io/carbon-distillation/), paste a raw AI chat reply or drop `checkpoint.json` files (100% local parsing — nothing is uploaded):
+Turn those curly braces into a local-only **Carbon TensorBoard**. All parsing runs 100% locally in your browser with no hosted site and nothing uploaded:
 
+- **Offline single-file app**: Open the bundled [docs/index.html](docs/index.html) directly in any browser, then paste a raw AI chat reply or drop `checkpoint.json` files (zero backend, zero external CDNs).
 - **Honest telemetry, no fake mastery %**: P0–P7 lifecycle track, strictly separated Independent vs. Assisted evidence, T/V/B exposure & leakage matrix, return stack, and open gaps.
 - **Lineage DAG & semantic diff**: Visualize exports and `/freeze` branches as a `parent → id` graph, and diff any two snapshots side by side.
 - **Dual themes & Model Card PNG studio**: Switch between Parchment Alchemy Lab and Dark TensorBoard, then export crisp **3:4 Portrait** or **16:9 Landscape** PNG model cards with a built-in **Privacy Mask** toggle.

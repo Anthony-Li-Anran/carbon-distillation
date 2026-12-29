@@ -9,7 +9,7 @@
   <a href="Carbon-Distillation.txt"><img alt="No runtime dependencies" src="https://img.shields.io/badge/dependencies-0-34685B?labelColor=42352F"></a>
 </p>
 
-<p align="center"><strong><a href="README.en.md">English</a>　·　<a href="Carbon-Distillation.txt">复制训练指令</a>　·　<a href="https://anthony-li-anran.github.io/carbon-distillation/">训练监控台</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip">下载 Skill</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new">分享蒸馏配方</a></strong></p>
+<p align="center"><strong><a href="README.en.md">English</a>　·　<a href="Carbon-Distillation.txt">复制训练指令</a>　·　<a href="docs/index.html">训练监控台</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/releases/latest/download/carbon-distillation.zip">下载 Skill</a>　·　<a href="https://github.com/Anthony-Li-Anran/carbon-distillation/issues/new">分享蒸馏配方</a></strong></p>
 
 <p align="center"><em>AI 讲的时候，懂了。关掉对话框，第一步是啥来着？</em></p>
 
@@ -149,8 +149,9 @@
 
 ## 📊 碳基训练监控台（零依赖 · `/board`）
 
-想把一堆大括号变成真正的「碳基 TensorBoard」？打开 [**在线训练监控台 ↗**](https://anthony-li-anran.github.io/carbon-distillation/)，粘贴整段 AI 对话或拖入 `checkpoint.json`（全部解析都在浏览器本地完成，绝不上传）：
+想把一堆大括号变成真正的「碳基 TensorBoard」？全部解析都在浏览器本地完成，不部署任何线上站点，也绝不上传数据：
 
+- **双击离线即用**：下载或克隆后直接用浏览器打开单文件 [docs/index.html](docs/index.html)，粘贴整段 AI 对话或拖入 `checkpoint.json` 即可查看（零外网依赖、零后端）。
 - **诚实分轨，不造假百分比**：P0–P7 生命周期轨道、独立 vs 受助证据分轨统计、T/V/B 样本暴露与防泄漏提示、返回栈与未验证缺口一目了然。
 - **血统分支与版本 Diff**：把多份导出与 `/freeze` 冻结件画成 `parent → id` 有向图，点击任意两节点对比证据增减与策略变化。
 - **双主题 + 一键导出模型卡**：默认羊皮纸炼金实验台，右上角一键切换暗夜 TensorBoard；支持导出 **3:4 竖版（小红书/朋友圈）** 和 **16:9 横版（X/GitHub）** 高清 PNG 模型卡，内置「隐私脱敏」开关。

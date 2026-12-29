@@ -148,4 +148,4 @@ description: 将模型训练方法用于人的学习。响应碳基蒸馏的 /sf
 
 收到 `/board`（或“打开训练面板 / 生成模型卡”）时，优先走本地预览，避免手工重写 HTML：
 - 有本地文件与命令执行权限时（如 WorkBuddy、DeepSeek Harness、Codex、Claude Code、Antigravity），运行安装包内置的 `python tools/board.py checkpoints/ -o checkpoints/carbon-board.html`（若无目录则将当前合法 v3 JSON 通过 `--stdin` 或临时文件传入）注入生成单文件离线看板 `carbon-board.html`，随后只报告输出路径以便宿主直接预览；不要改动或伪造证据字段。
-- 纯聊天框无写权限时，先输出当前合法 v3 JSON 存档，并提示用户打开在线面板 `https://anthony-li-anran.github.io/carbon-distillation/` 粘贴或拖入查看（所有解析均在浏览器本地完成，不会上传）。
+- 纯聊天框无写权限时，先输出当前合法 v3 JSON 存档，并提示用户用浏览器打开本地离线面板 `docs/index.html` 粘贴或拖入查看（所有解析均在浏览器本地完成，不会上传）。
