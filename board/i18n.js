@@ -41,9 +41,9 @@
       workspaceReset: "已切回内置演示存档",
 
       demoSwitcherLabel: "内置示例",
-      demoBranch: "多分支进阶示例（4 节点）",
-      demoExample: "单位成本（官方示例）",
-      demoOpd: "压缩通知（OPD 分支）",
+      demoCoffee: "☕ 咖啡店点单 → 面包店盲测（4 节点）",
+      demoNotices: "📝 压缩通知 · 偏差/方差分班（3 节点）",
+      demoExample: "⚖️ 单位成本（官方冻结原件）",
 
       runLabel: "RUN",
       stepLabel: "STEP",
@@ -147,7 +147,7 @@
       dsExposurePending: "已发未答",
       dsExposureUnseen: "未启用",
       dsExposureOther: "未注明",
-      dsAlertLeak: "暴露提醒：该 V/B 样本已见或含提示/示范，不可再作陌生盲测（如已受助请转 T）。",
+      dsAlertLeak: "暴露提醒：该 V/B 样本记录含「提示/示范/引导/转 T」字样，如已受助请转 T，不可再作陌生盲测。",
       dsProvUser: "用户提供",
       dsProvSynth: "自拟",
 
@@ -285,9 +285,9 @@
       workspaceReset: "Switched back to built-in demo data",
 
       demoSwitcherLabel: "Built-in demo",
-      demoBranch: "Branching demo (4 nodes)",
-      demoExample: "Unit cost (official example)",
-      demoOpd: "Short notices (OPD branch)",
+      demoCoffee: "☕ Café Detour → Bakery Pass (4 nodes)",
+      demoNotices: "📝 Short Notices · Bias/Variance (3 nodes)",
+      demoExample: "⚖️ Unit Cost (official fixture)",
 
       runLabel: "RUN",
       stepLabel: "STEP",
@@ -391,7 +391,7 @@
       dsExposurePending: "Pending",
       dsExposureUnseen: "Unseen",
       dsExposureOther: "Unspecified",
-      dsAlertLeak: "Exposure note: this V/B item is already seen or hinted — do not reuse as a blind test (move to T if assisted).",
+      dsAlertLeak: "Exposure alert: this V/B entry mentions hint/demo/guided — move it to T and do not reuse as a blind test.",
       dsProvUser: "User",
       dsProvSynth: "Synthetic",
 

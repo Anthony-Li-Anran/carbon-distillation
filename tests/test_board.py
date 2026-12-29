@@ -18,8 +18,8 @@ SCHEMA_PATH = ROOT / "references" / "checkpoint.schema.json"
 DEMO_JS = ROOT / "board" / "demo-data.js"
 
 
-def _load_demo_checkpoints() -> list[dict]:
-    """Extract all demo checkpoint objects from board/demo-data.js using node if available, else Python."""
+def _load_demo_sets() -> dict:
+    """Extract localized official demo sets from board/demo-data.js using node."""
     try:
         proc = subprocess.run(
             [
@@ -39,15 +39,8 @@ def _load_demo_checkpoints() -> list[dict]:
             text=True,
             encoding="utf-8",
         )
-        demo_sets = json.loads(proc.stdout)
-        out = []
-        for bundle in demo_sets.values():
-            out.extend(bundle["checkpoints"])
-        return out
+        return json.loads(proc.stdout)
     except (FileNotFoundError, subprocess.CalledProcessError):
-        # Fallback pure-Python brace scan if Node isn't installed
-        text = DEMO_JS.read_text(encoding="utf-8")
-        # Convert JS object literal keys safely only for verification
         raise unittest.SkipTest("node not available to evaluate demo-data.js")
 
 
@@ -70,11 +63,31 @@ class TestBoardBundler(unittest.TestCase):
     def test_demo_checkpoints_match_schema_v3(self) -> None:
         schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         validator = Draft202012Validator(schema)
-        demos = _load_demo_checkpoints()
-        self.assertGreaterEqual(len(demos), 6)
-        for cp in demos:
-            errors = list(validator.iter_errors(cp))
-            self.assertEqual(errors, [], msg=f"Demo {cp.get('id')} invalid: {[e.message for e in errors]}")
+        demo_sets = _load_demo_sets()
+        self.assertEqual(set(demo_sets.keys()), {"zh", "en"})
+        total = 0
+        for lang, bundles in demo_sets.items():
+            self.assertEqual(set(bundles.keys()), {"coffee", "notices", "example"})
+            for name, bundle in bundles.items():
+                for cp in bundle["checkpoints"]:
+                    total += 1
+                    errors = list(validator.iter_errors(cp))
+                    self.assertEqual(
+                        errors,
+                        [],
+                        msg=f"Demo {lang}/{name}/{cp.get('id')} invalid: {[e.message for e in errors]}",
+                    )
+                    self.assertEqual(
+                        cp["step"],
+                        len(cp["evidence"]["log"]),
+                        msg=f"Demo {lang}/{name}/{cp.get('id')} step/log mismatch",
+                    )
+        self.assertEqual(total, 16)
+        # Ensure ZH official root checkpoints match references/ verbatim
+        official_example = json.loads((ROOT / "references" / "checkpoint.example.json").read_text(encoding="utf-8"))
+        official_opd = json.loads((ROOT / "references" / "checkpoint.opd.json").read_text(encoding="utf-8"))
+        self.assertEqual(demo_sets["zh"]["example"]["checkpoints"][0], official_example)
+        self.assertEqual(demo_sets["zh"]["notices"]["checkpoints"][0], official_opd)
 
     def test_inject_multi_file_and_directory(self) -> None:
         with TemporaryDirectory() as tmp:
@@ -129,6 +142,40 @@ class TestBoardBundler(unittest.TestCase):
             self.assertIsNotNone(m)
             roundtrip = json.loads(m.group(1).replace("<\\/", "</").replace("<\\!--", "<!--"))
             self.assertEqual(roundtrip[0]["config"]["goal"], cp["config"]["goal"])
+
+    def test_evidence_parser_handles_negated_hints(self) -> None:
+        schema_js = ROOT / "board" / "schema.js"
+        try:
+            proc = subprocess.run(
+                [
+                    "node",
+                    "-e",
+                    (
+                        "const fs=require('fs'),vm=require('vm');"
+                        "const sandbox={window:{}};"
+                        "vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),sandbox);"
+                        "const p=sandbox.window.CD_SCHEMA.parseEvidenceEntry;"
+                        "const cases=["
+                        "['4 V2 独立 新饮品点单，无提示完成','independent'],"
+                        "['4 V2 independent completed with no hints','independent'],"
+                        "['2 T2 提示后 补上 light ice','assisted'],"
+                        "['3 T2 独立尝试，后给提示修正','assisted'],"
+                        "['1 T1 观察记录','unspecified']"
+                        "];"
+                        "const out=cases.map(([s,e])=>({s,e,got:p(s,0).assistance}));"
+                        "console.log(JSON.stringify(out));"
+                    ),
+                    str(schema_js),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+        except FileNotFoundError:
+            raise unittest.SkipTest("node not available to evaluate schema.js")
+        for row in json.loads(proc.stdout):
+            self.assertEqual(row["got"], row["e"], msg=f"Failed on: {row['s']}")
 
     def test_inject_directory_skips_invalid_json(self) -> None:
         with TemporaryDirectory() as tmp:

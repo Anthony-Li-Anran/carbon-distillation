@@ -470,9 +470,10 @@
     const sampleId = sampleMatch ? sampleMatch[1] : null;
     const sampleGroup = sampleId ? sampleId[0] : "other";
 
-    /* Assistance classification: check explicit assisted markers FIRST so "独立...后提示" stays honest */
-    const hasAssisted = /(提示后|示范后|引导后|辅助后|有提示|受助|给提示|示范|引导|框架|提示|after\s+hint|hinted|with\s+hint|assisted|guided|after\s+demo|scaffold|prompted)/i.test(raw);
-    const hasIndependent = /(^|[\s·|,:])(独立|无提示|自主|盲测|independent|no\s+hint|unassisted|unaided|blind)([\s·|,:]|$)/i.test(raw);
+    /* Strip negated hint/assistance phrases before scanning for assisted markers so "无提示完成" / "no hint" stay independent */
+    const cleaned = raw.replace(/(无提示|没有提示|未提示|不看提示|无辅助|未给提示|no\s+hints?|without\s+hints?|without\s+scaffold(?:ing)?|unassisted|unaided)/gi, " ");
+    const hasAssisted = /(提示后|示范后|引导后|辅助后|有提示|受助|给提示|示范|引导|框架|提示|after\s+hint|hinted|with\s+hint|assisted|guided|after\s+demo|scaffold|prompted)/i.test(cleaned);
+    const hasIndependent = /(^|[\s·|,，:：])(独立|无提示|自主|盲测|independent|no\s+hints?|unassisted|unaided|blind)([\s·|,，:：]|$)/i.test(raw);
 
     let assistance = "unspecified";
     if (hasAssisted) {
@@ -529,8 +530,9 @@
     else if (/未启用|未见|保留|unseen|unused|reserve/i.test(raw)) exposure = "unseen";
     else if (/已见|已练|已测|已用|seen|used|exposed/i.test(raw)) exposure = "seen";
 
-    const hasHintCue = /(提示|示范|引导|hint|demo|guided|转\s*T)/i.test(raw);
-    const leakAlert = (group === "V" || group === "B") && (exposure === "seen" || hasHintCue);
+    const sampleCleaned = raw.replace(/(无提示|没有提示|未提示|不看提示|无辅助|未给提示|no\s+hints?|without\s+hints?|unassisted|unaided)/gi, " ");
+    const hasHintCue = /(提示|示范|引导|辅助|hint|demo|guided|scaffold|转\s*T)/i.test(sampleCleaned);
+    const leakAlert = (group === "V" || group === "B") && hasHintCue;
 
     return {
       raw: raw,

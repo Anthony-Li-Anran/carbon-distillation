@@ -11,7 +11,7 @@
     lang: global.CD_I18N.detectLang(),
     theme: "parchment",
     sourceMode: "demo", // demo | embedded | local | hash
-    demoKey: "branch",
+    demoKey: "coffee",
     checkpoints: [],
     activeId: null,
     selectedPhase: null,
@@ -133,19 +133,30 @@
     } catch (_) { /* ignore */ }
 
     /* 4. Built-in demo */
-    loadDemo("branch");
+    loadDemo("coffee");
   }
 
-  function loadDemo(key) {
-    const demo = global.CD_DEMO[key] || global.CD_DEMO.branch;
+  function loadDemo(key, preserveSelection) {
+    const langSet = global.CD_DEMO[state.lang] || global.CD_DEMO.zh;
+    const demo = langSet[key] || langSet.coffee;
+    const prevActive = preserveSelection ? state.activeId : null;
+    const prevBase = preserveSelection ? state.diffBaseId : null;
+    const prevTarget = preserveSelection ? state.diffTargetId : null;
     state.sourceMode = "demo";
     state.demoKey = demo.id;
     state.checkpoints = demo.checkpoints.map(function (c) { return JSON.parse(JSON.stringify(c)); });
-    state.activeId = state.checkpoints[state.checkpoints.length - 1].id;
-    state.selectedPhase = null;
-    state.evidenceFilter = "all";
-    state.diffBaseId = state.checkpoints.length > 1 ? state.checkpoints[0].id : null;
-    state.diffTargetId = state.activeId;
+    const hasPrevActive = prevActive && state.checkpoints.some(function (c) { return c.id === prevActive; });
+    state.activeId = hasPrevActive ? prevActive : state.checkpoints[state.checkpoints.length - 1].id;
+    if (!preserveSelection) {
+      state.selectedPhase = null;
+      state.evidenceFilter = "all";
+    }
+    state.diffBaseId = (prevBase && state.checkpoints.some(function (c) { return c.id === prevBase; }))
+      ? prevBase
+      : (state.checkpoints.length > 1 ? state.checkpoints[0].id : null);
+    state.diffTargetId = (prevTarget && state.checkpoints.some(function (c) { return c.id === prevTarget; }))
+      ? prevTarget
+      : state.activeId;
   }
 
   function applyTheme() {
@@ -170,9 +181,9 @@
     $("demo-switcher-label").textContent = d.demoSwitcherLabel;
     const demoSel = $("demo-select");
     demoSel.innerHTML =
-      '<option value="branch">' + escapeHtml(d.demoBranch) + "</option>" +
-      '<option value="example">' + escapeHtml(d.demoExample) + "</option>" +
-      '<option value="opd">' + escapeHtml(d.demoOpd) + "</option>";
+      '<option value="coffee">' + escapeHtml(d.demoCoffee) + "</option>" +
+      '<option value="notices">' + escapeHtml(d.demoNotices) + "</option>" +
+      '<option value="example">' + escapeHtml(d.demoExample) + "</option>";
     demoSel.value = state.demoKey;
     $("btn-reset-demo").textContent = d.btnClearWorkspace;
 
@@ -840,6 +851,9 @@
     $("btn-lang").addEventListener("click", function () {
       state.lang = state.lang === "zh" ? "en" : "zh";
       try { global.localStorage.setItem(STORAGE_KEY_LANG, state.lang); } catch (_) { /* ignore */ }
+      if (state.sourceMode === "demo") {
+        loadDemo(state.demoKey, true);
+      }
       renderAll();
     });
 
@@ -853,7 +867,7 @@
       if (global.location.hash && global.location.hash.startsWith("#c=")) {
         try { global.history.replaceState(null, "", global.location.pathname + global.location.search); } catch (_) { /* ignore */ }
       }
-      loadDemo("branch");
+      loadDemo("coffee");
       renderAll();
       showToast(t().workspaceReset);
     });
